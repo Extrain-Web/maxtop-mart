@@ -404,14 +404,15 @@ const HeaderInner: React.FC = () => {
                         </Link>
 
                         {/* Left nav links */}
-                        <nav className="flex items-center gap-5 xl:gap-6 shrink-0" aria-label="Primary">
+                        <nav className="flex items-center gap-4 xl:gap-6 shrink-0" aria-label="Primary">
                             <Link href={TOP_SELLING_HREF} className={`${navLink} ${isActive(TOP_SELLING_HREF) ? '!text-white font-semibold' : ''}`}>
                                 <LuCrown size={18} strokeWidth={1.9} className="text-[#fb7701]" /> Best-Selling Items
                             </Link>
-                            <Link href={FIVE_STAR_HREF} className={`${navLink} ${isActive(FIVE_STAR_HREF) ? '!text-white font-semibold' : ''}`}>
+                            {/* 5-Star / New In are hidden below xl so the header row fits narrower desktops (1024–1279px). */}
+                            <Link href={FIVE_STAR_HREF} className={`${navLink.replace(/^flex /, 'hidden xl:flex ')} ${isActive(FIVE_STAR_HREF) ? '!text-white font-semibold' : ''}`}>
                                 <LuStar size={18} strokeWidth={1.9} className="text-[#fb7701]" /> 5-Star Rated
                             </Link>
-                            <Link href={NEW_IN_HREF} className={`${navLink} ${isActive(NEW_IN_HREF) ? '!text-white font-semibold' : ''}`}>
+                            <Link href={NEW_IN_HREF} className={`${navLink.replace(/^flex /, 'hidden xl:flex ')} ${isActive(NEW_IN_HREF) ? '!text-white font-semibold' : ''}`}>
                                 New In
                             </Link>
 
@@ -446,7 +447,8 @@ const HeaderInner: React.FC = () => {
                         </nav>
 
                         {/* Search */}
-                        <div className="flex-1 max-w-2xl" style={{ '--color-primary': SEARCH_PRIMARY } as React.CSSProperties}>
+                        {/* min-w-0 lets the search shrink instead of pushing the row past the viewport. */}
+                        <div className="flex-1 min-w-0 max-w-2xl" style={{ '--color-primary': SEARCH_PRIMARY } as React.CSSProperties}>
                             <SearchAutocomplete
                                 variant="desktop"
                                 value={searchQuery}
@@ -456,7 +458,7 @@ const HeaderInner: React.FC = () => {
                         </div>
 
                         {/* Right actions */}
-                        <div className="flex items-center gap-5 shrink-0">
+                        <div className="flex items-center gap-4 xl:gap-5 shrink-0">
                             {isAuthenticated && user ? (
                                 <div className="relative" ref={profileRef}>
                                     <button
@@ -509,12 +511,12 @@ const HeaderInner: React.FC = () => {
                             )}
 
                             {/* Support */}
-                            <a href={supportHref} className="flex items-center gap-1.5 text-[13px] font-medium text-white/90 transition-colors hover:text-white">
-                                <LuHeadphones size={20} strokeWidth={1.9} /> Support
+                            <a href={supportHref} aria-label="Support" className="flex items-center gap-1.5 text-[13px] font-medium text-white/90 transition-colors hover:text-white">
+                                <LuHeadphones size={20} strokeWidth={1.9} /> <span className="hidden xl:inline">Support</span>
                             </a>
 
-                            {/* Language */}
-                            <button type="button" className="flex items-center gap-1.5 text-[13px] font-medium text-white/90 transition-colors hover:text-white">
+                            {/* Language (no switcher yet) — only shown on very wide screens. */}
+                            <button type="button" className="hidden 2xl:flex items-center gap-1.5 text-[13px] font-medium text-white/90 transition-colors hover:text-white">
                                 <LuGlobe size={20} strokeWidth={1.9} /> English
                             </button>
 

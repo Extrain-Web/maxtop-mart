@@ -1,5 +1,28 @@
 import type { NextConfig } from "next";
 
+type RemotePattern = { protocol: "http" | "https"; hostname: string; port?: string };
+
+// The backend this build talks to (baked in at build time; see Dockerfile).
+// Images uploaded in disk-storage mode are served from <backend>/uploads/…, so
+// that exact host must be on the next/image allow-list — otherwise the image
+// optimizer answers 400 "url parameter is not allowed" and every newly
+// uploaded product photo appears broken. Only the exact host is added: a
+// wildcard such as **.sslip.io would let the optimizer fetch from any IP.
+function backendImagePattern(): RemotePattern[] {
+  const raw =
+    process.env.NEXT_PUBLIC_SERVER_URL ||
+    (process.env.NEXT_PUBLIC_API_URL || "").replace(/\/api\/?$/, "");
+  if (!raw) return [];
+  try {
+    const u = new URL(raw);
+    const protocol = u.protocol.replace(":", "");
+    if (protocol !== "http" && protocol !== "https") return [];
+    return [{ protocol, hostname: u.hostname, ...(u.port ? { port: u.port } : {}) }];
+  } catch {
+    return [];
+  }
+}
+
 const nextConfig: NextConfig = {
   // React Compiler is disabled: with it on, Suspense-wrapped pages could get
   // stuck on their fallback/loading state (Next 16.1.2 + React 19). Leave off
@@ -62,6 +85,14 @@ const nextConfig: NextConfig = {
         protocol: "http",
         hostname: "api.maxtopmart.com",
       },
+      // Current production API (no-DNS sslip.io host, see docker-compose.yml).
+      // Existing product images in the database point here.
+      {
+        protocol: "https",
+        hostname: "maxtopmart-api.169.58.147.232.sslip.io",
+      },
+      // Whatever backend this build was configured for.
+      ...backendImagePattern(),
     ],
   },
 };

@@ -714,8 +714,9 @@ function HeroSlidesTab({ data, setData, onSave, isSaving }: { data: any; setData
                     fontSize: '12px', color: '#b45309', fontWeight: 700, margin: '0 0 14px',
                     background: '#fffbeb', border: '1px solid #fde68a', borderRadius: '8px', padding: '8px 12px',
                 }}>
-                    📐 Recommended banner size: <strong>1920 × 540 px</strong> (16 : 4.5 ratio, wide &amp; short) &nbsp;·&nbsp; JPG / PNG / WebP &nbsp;·&nbsp; under 10&nbsp;MB each.
-                    <br />Design all banners at this exact size so every slide looks sharp and aligned.
+                    📐 Recommended banner size: <strong>1976 × 688 px</strong> (about 2.9 : 1, wide &amp; short) &nbsp;·&nbsp; JPG / PNG / WebP &nbsp;·&nbsp; under 10&nbsp;MB each.
+                    <br />The homepage shows banners at this exact ratio on every screen (PC and phone), so a banner made at this size is never cropped.
+                    <br />📱 On phones the banner is scaled down, so keep text and the main product large and near the centre.
                 </div>
                 <MultipleImageUploader
                     label="Banner Images"

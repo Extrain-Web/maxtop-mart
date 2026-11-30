@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect, useCallback, useRef } from 'react';
+import React, { useState, useEffect, useCallback, useMemo, useRef } from 'react';
 import Link from 'next/link';
 import {
     LuChevronLeft, LuChevronRight, LuTruck, LuTicketPercent, LuSmartphone,
@@ -8,9 +8,15 @@ import {
 } from 'react-icons/lu';
 import type { IconType } from 'react-icons';
 import Logo from '@/components/shared/Logo';
+import { useGetSiteContentQuery } from '@/redux/api/siteContentApi';
+import { resolveImageUrl } from '@/components/shared/SmartImage';
 
-// Maxtop Mart's own banner artwork (public/images). No third-party hosted images.
-const BIG_BANNERS = [
+type Banner = { id: string | number; url: string; alt: string; href: string };
+type HeroSlide = { imageUrl: string; active?: boolean; order?: number };
+
+// Default banner artwork (public/images). Shown until the admin uploads hero
+// slides (Dashboard → Site Content → Hero Slides), which then take over.
+const BIG_BANNERS: Banner[] = [
     { id: 1, url: '/images/banner-06.webp', alt: 'Maxtop Mart Global Brands Sale — up to 80% off', href: '/products' },
     { id: 2, url: '/images/banner-05.webp', alt: 'Maxtop Mall — discount up to 40% and extra 15% voucher', href: '/products?sort=-totalSold' },
     { id: 3, url: '/images/banner-04.webp', alt: 'Maxtop Mart PayLater — 0% interest instalments', href: '/products?sort=-createdAt' },
@@ -25,20 +31,42 @@ const FEATURE_CARDS: { id: string; title: string; subtitle: string; icon: IconTy
 
 const SLIDE_INTERVAL = 4500;
 
+// One fixed aspect ratio for every screen size (matches the recommended upload
+// size in the admin panel). The banner is scaled down on phones, never zoomed
+// or cropped differently from desktop.
+const BANNER_ASPECT = 'aspect-[1976/688]';
+
 export default function HomeHeroBanner() {
+    const { data, isLoading } = useGetSiteContentQuery({});
+    const banners = useMemo<Banner[]>(() => {
+        const uploaded = ((data?.data?.heroSlides || []) as HeroSlide[])
+            .filter((s) => s?.imageUrl && s.active !== false)
+            .sort((a, b) => (a.order ?? 0) - (b.order ?? 0))
+            .map((s, i) => ({
+                id: `slide-${i}-${s.imageUrl}`,
+                url: resolveImageUrl(s.imageUrl),
+                alt: `Maxtop Mart offer ${i + 1}`,
+                href: '/products',
+            }));
+        if (uploaded.length > 0) return uploaded;
+        // While site content loads, hold the space (no flash of the defaults).
+        return isLoading ? [] : BIG_BANNERS;
+    }, [data, isLoading]);
+
     const [currentSlide, setCurrentSlide] = useState(0);
     const [isPaused, setIsPaused] = useState(false);
     const touchStartX = useRef<number | null>(null);
-    const count = BIG_BANNERS.length;
+    const count = banners.length;
+    const active = count > 0 ? currentSlide % count : 0;
 
-    const nextSlide = useCallback(() => setCurrentSlide((p) => (p + 1) % count), [count]);
-    const prevSlide = useCallback(() => setCurrentSlide((p) => (p - 1 + count) % count), [count]);
+    const nextSlide = useCallback(() => count > 0 && setCurrentSlide((p) => (p + 1) % count), [count]);
+    const prevSlide = useCallback(() => count > 0 && setCurrentSlide((p) => (p - 1 + count) % count), [count]);
 
     useEffect(() => {
-        if (isPaused) return;
+        if (isPaused || count < 2) return;
         const timer = setInterval(nextSlide, SLIDE_INTERVAL);
         return () => clearInterval(timer);
-    }, [isPaused, nextSlide]);
+    }, [isPaused, nextSlide, count]);
 
     const handleTouchStart = (e: React.TouchEvent) => {
         touchStartX.current = e.touches[0].clientX;
@@ -62,9 +90,10 @@ export default function HomeHeroBanner() {
                         onTouchStart={handleTouchStart}
                         onTouchEnd={handleTouchEnd}
                     >
-                        <div className="flex w-full transition-transform duration-500 ease-out h-full" style={{ transform: `translateX(-${currentSlide * 100}%)` }}>
-                            {BIG_BANNERS.map((banner, index) => (
-                                <Link key={banner.id} href={banner.href} className="relative w-full shrink-0 block aspect-[1976/688]">
+                        {count === 0 && <div className={`w-full ${BANNER_ASPECT} animate-pulse`} />}
+                        <div className="flex w-full transition-transform duration-500 ease-out h-full" style={{ transform: `translateX(-${active * 100}%)` }}>
+                            {banners.map((banner, index) => (
+                                <Link key={banner.id} href={banner.href} className={`relative w-full shrink-0 block ${BANNER_ASPECT}`}>
                                     {/* eslint-disable-next-line @next/next/no-img-element */}
                                     <img
                                         src={banner.url}
@@ -76,6 +105,7 @@ export default function HomeHeroBanner() {
                             ))}
                         </div>
 
+                        {count > 1 && (<>
                         <button
                             type="button"
                             onClick={(e) => { e.preventDefault(); prevSlide(); }}
@@ -94,18 +124,19 @@ export default function HomeHeroBanner() {
                         </button>
 
                         <div className="absolute bottom-2.5 sm:bottom-4 inset-x-0 flex items-center justify-center gap-1.5 sm:gap-2 z-10">
-                            {BIG_BANNERS.map((_, i) => (
+                            {banners.map((_, i) => (
                                 <button
                                     key={i}
                                     type="button"
                                     onClick={() => setCurrentSlide(i)}
                                     aria-label={`Go to slide ${i + 1}`}
                                     className={`transition-all duration-300 rounded-full ${
-                                        i === currentSlide ? 'w-6 sm:w-8 h-1.5 sm:h-2 bg-white shadow-md' : 'w-1.5 sm:w-2 h-1.5 sm:h-2 bg-white/50 hover:bg-white/80'
+                                        i === active ? 'w-6 sm:w-8 h-1.5 sm:h-2 bg-white shadow-md' : 'w-1.5 sm:w-2 h-1.5 sm:h-2 bg-white/50 hover:bg-white/80'
                                     }`}
                                 />
                             ))}
                         </div>
+                        </>)}
                     </div>
 
                     {/* ── App card (desktop) ── */}

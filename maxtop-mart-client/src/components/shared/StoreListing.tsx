@@ -450,7 +450,10 @@ const StoreListing: React.FC<StoreListingProps> = ({
     }, [page, sortBy, effectiveCategory, activeSearch, priceRange, selectedBrand, minRating, inStockOnly, responsiveLimit]);
 
     const { data, isFetching } = useGetProductsQuery(queryParams);
-    const rawProducts = data?.data || [];
+    // Memoized: a bare `data?.data || []` is a NEW array on every render while
+    // loading / on error, and the effect below would setState with it forever
+    // ("Maximum update depth exceeded").
+    const rawProducts = useMemo(() => data?.data || [], [data]);
     const meta = data?.meta || { total: 0, totalPage: 1 };
     const totalPages = meta.totalPage || meta.totalPages || 1;
 

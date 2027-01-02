@@ -621,7 +621,7 @@ const CartPage = () => {
                     </div>
 
                     {/* ═══ RIGHT: ORDER SUMMARY ═══ */}
-                    <div className="lg:col-span-4 lg:sticky lg:top-24 h-fit">
+                    <div className="lg:col-span-4 lg:sticky lg:top-44 h-fit">
                         <div className="bg-white rounded-lg shadow-sm">
 
                             <div className="px-5 py-3.5 border-b border-gray-100">

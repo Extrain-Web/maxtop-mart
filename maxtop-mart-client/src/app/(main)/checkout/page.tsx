@@ -918,7 +918,7 @@ const CheckoutPage = () => {
                         </div>
 
                         {/* ══ RIGHT COLUMN: Sticky Order Summary ══ */}
-                        <div className="lg:col-span-5 lg:sticky lg:top-24 h-fit">
+                        <div className="lg:col-span-5 lg:sticky lg:top-44 h-fit">
                             <div className="bg-white rounded-lg border border-gray-200">
                                 <div className="px-5 py-3.5 border-b border-gray-100">
                                     <h2 className="text-sm font-semibold text-gray-900">Order Summary</h2>

@@ -307,7 +307,7 @@ const HeaderInner: React.FC = () => {
                                 <span className="flex items-center gap-1 text-[12.5px] font-semibold group-hover:underline">
                                     Free shipping <LuChevronDown size={12} className="-rotate-90" />
                                 </span>
-                                <span className="block text-[10.5px] text-gray-600">Min. order value ৳2000</span>
+                                <span className="block text-[10.5px] text-gray-600">On selected orders</span>
                             </span>
                         </Link>
                         <div className="flex items-center gap-2">
@@ -362,7 +362,7 @@ const HeaderInner: React.FC = () => {
                         {/* Delivery row */}
                         <div className={`flex h-10 items-center justify-between gap-3 ${isHome ? 'text-white' : ''}`}>
                             <Link href={NEW_IN_HREF} className="flex min-w-0 items-center gap-1 text-[13px] font-semibold">
-                                <span className="truncate">Free shipping over ৳2000</span> <LuChevronRight size={14} className="shrink-0" />
+                                <span className="truncate">Free shipping offers</span> <LuChevronRight size={14} className="shrink-0" />
                             </Link>
                             <Link href={TOP_SELLING_HREF} className="flex h-6 shrink-0 items-center gap-1 rounded-full bg-white px-2.5 text-[12.5px] font-bold text-[#21201F]">
                                 Best-Selling <FaCrown size={13} className="text-[#FF5226]" />

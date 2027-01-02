@@ -6,7 +6,6 @@ import { LuChevronRight } from 'react-icons/lu';
 
 // Artwork is the right-hand side of the existing banners, faded into `color`.
 const PROMOS: { title: string; subtitle: string; href: string; image: string; color: string }[] = [
-    { title: 'PayLater: 0% interest', subtitle: 'Up to 12 months', href: '/products?sort=-createdAt', image: '/images/banner-04.webp', color: '#1626D2' },
     { title: 'Global Brands Sale', subtitle: 'Up to 80% off', href: '/products', image: '/images/banner-06.webp', color: '#C8000B' },
     { title: 'Maxtop Mall', subtitle: 'Discount up to 40%', href: '/products?sort=-totalSold', image: '/images/banner-05.webp', color: '#E232A6' },
 ];

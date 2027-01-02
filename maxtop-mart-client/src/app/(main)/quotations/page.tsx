@@ -1,7 +1,7 @@
 import RequestQuotationPage from '@/components/home/RequestQuotationPage';
 
 export const metadata = {
-    title: 'Request for Quotation (RFQ) | Sinortiglobal',
+    title: 'Request for Quotation (RFQ)',
     description: 'Submit a request for quotation and get quotes from verified suppliers.',
 };
 

@@ -21,7 +21,7 @@ const LegalPageLayout = ({ slug, fallbackTitle, icon, accentColor, ctaTitle, cta
 
     if (isLoading) {
         return (
-            <div className="min-h-screen bg-[#fafbfc] flex items-center justify-center">
+            <div className="min-h-screen bg-white flex items-center justify-center">
                 <div className="text-center">
                     <div className="w-8 h-8 border-[3px] border-gray-100 border-t-[var(--color-primary)] rounded-full animate-spin mx-auto mb-3" />
                     <p className="text-xs text-gray-400 font-medium">Loading...</p>
@@ -35,7 +35,7 @@ const LegalPageLayout = ({ slug, fallbackTitle, icon, accentColor, ctaTitle, cta
         : null;
 
     return (
-        <div className="bg-[#fafbfc] min-h-screen">
+        <div className="bg-white min-h-screen">
             {/* ══ HERO HEADER ══ */}
             <div style={{ background: 'linear-gradient(180deg, #fff 0%, #f8f9fb 100%)', borderBottom: '1px solid #eef0f3' }}>
                 <div style={{ maxWidth: '720px', margin: '0 auto', padding: '48px 24px 44px', textAlign: 'center' }}>

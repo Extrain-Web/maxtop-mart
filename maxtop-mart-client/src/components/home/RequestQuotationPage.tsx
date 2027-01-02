@@ -94,7 +94,7 @@ const RequestQuotationPage: React.FC = () => {
     const dash = (pct / 100) * circumference;
 
     return (
-        <div className="min-h-screen bg-gray-50">
+        <div className="min-h-screen bg-white">
             {/* Back + steps header */}
             <div className="bg-white border-b border-gray-100 px-4 py-4">
                 <div className="max-w-6xl mx-auto">
@@ -194,7 +194,7 @@ const RequestQuotationPage: React.FC = () => {
                                     min={1}
                                     value={form.quantity}
                                     onChange={e => set('quantity', e.target.value)}
-                                    className="flex-1 border border-gray-200 rounded-lg px-4 py-2.5 text-sm text-gray-700 outline-none focus:border-[var(--color-primary)] transition-colors"
+                                    className="flex-1 min-w-0 border border-gray-200 rounded-lg px-4 py-2.5 text-sm text-gray-700 outline-none focus:border-[var(--color-primary)] transition-colors"
                                 />
                                 <select
                                     value={form.unit}

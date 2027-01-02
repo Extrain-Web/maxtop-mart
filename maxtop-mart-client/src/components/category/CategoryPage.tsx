@@ -29,7 +29,7 @@ const CategoryPage: React.FC<{ slug: string }> = ({ slug }) => {
     /* ── Loading ── */
     if (isLoading) {
         return (
-            <div className="min-h-screen flex items-center justify-center bg-[#F8FAFC]">
+            <div className="min-h-screen flex items-center justify-center bg-white">
                 <div className="animate-spin w-8 h-8 border-2 border-[var(--color-primary)] border-t-transparent rounded-full" />
             </div>
         );
@@ -38,7 +38,7 @@ const CategoryPage: React.FC<{ slug: string }> = ({ slug }) => {
     /* ── Not found (loaded but no match) ── */
     if (!category) {
         return (
-            <div className="min-h-screen flex flex-col items-center justify-center text-center px-4 bg-[#F8FAFC]">
+            <div className="min-h-screen flex flex-col items-center justify-center text-center px-4 bg-white">
                 <div className="text-6xl mb-4">🗂️</div>
                 <h1 className="text-xl font-bold text-gray-800 mb-1">Category not found</h1>
                 <p className="text-sm text-gray-400 mb-6">We couldn&apos;t find a category for &quot;{slug}&quot;.</p>
@@ -105,13 +105,7 @@ const CategoryPage: React.FC<{ slug: string }> = ({ slug }) => {
 
     return (
         <div
-            className="min-h-screen"
-            style={{
-                background:
-                    'radial-gradient(55% 35% at 90% 0%, color-mix(in srgb, var(--color-primary) 5%, transparent), transparent 70%),' +
-                    'radial-gradient(40% 30% at 0% 15%, color-mix(in srgb, var(--color-primary) 4%, transparent), transparent 70%),' +
-                    '#F8FAFC',
-            }}
+            className="min-h-screen bg-white"
         >
             <StoreListing
                 lockedCategory={category._id}

@@ -10,7 +10,7 @@ export default function MainLayout({
     return (
         <>
             <Header />
-            <main className="pb-[58px] sm:pb-0">
+            <main className="bg-white pb-[58px] sm:pb-0">
                 {children}
             </main>
             <NewFooter />

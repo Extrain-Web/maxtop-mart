@@ -482,7 +482,7 @@ const CheckoutPage = () => {
     if (items.length === 0) return null;
 
     return (
-        <div className="bg-[#F8FAFC] min-h-screen pb-24">
+        <div className="bg-white min-h-screen pb-24">
             <div className="container mx-auto px-4 sm:px-6 lg:px-8 pt-6 max-w-6xl">
 
                 {/* Back */}

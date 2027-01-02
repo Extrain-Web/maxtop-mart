@@ -2,7 +2,7 @@ import ShipForMePage from '@/components/home/ShipForMePage';
 import { Suspense } from 'react';
 
 export const metadata = {
-    title: 'Ship For Me | Sinortiglobal',
+    title: 'Ship For Me',
     description: 'Simplify your shipping with our Ship for Me service.',
 };
 

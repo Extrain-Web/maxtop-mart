@@ -56,7 +56,7 @@ const services = [
 
 export default function ServicesPage() {
     return (
-        <div className="min-h-screen bg-gray-50">
+        <div className="min-h-screen bg-white">
             {/* Hero */}
             <div className="bg-gradient-to-br from-[var(--color-primary)] to-primary-dark text-white py-16 sm:py-20">
                 <div className="container mx-auto px-4 text-center">

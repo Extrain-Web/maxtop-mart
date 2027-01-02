@@ -43,13 +43,7 @@ const ProductsHeader: React.FC = () => {
 const ProductsPage: React.FC = () => {
     return (
         <div
-            className="min-h-screen"
-            style={{
-                background:
-                    'radial-gradient(55% 35% at 90% 0%, color-mix(in srgb, var(--color-primary) 5%, transparent), transparent 70%),' +
-                    'radial-gradient(40% 30% at 0% 15%, color-mix(in srgb, var(--color-primary) 4%, transparent), transparent 70%),' +
-                    '#F8FAFC',
-            }}
+            className="min-h-screen bg-white"
         >
             <StoreListing syncUrl headerSlot={<ProductsHeader />} />
         </div>

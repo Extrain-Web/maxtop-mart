@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { LuHouse, LuLayoutGrid, LuShoppingCart, LuUser, LuHeart } from 'react-icons/lu';
+import { FaBasketShopping, FaBagShopping, FaHeart, FaHouse, FaUser } from 'react-icons/fa6';
 import { useAppSelector } from '@/redux';
 
 export default function MobileBottomNav() {
@@ -11,13 +11,13 @@ export default function MobileBottomNav() {
     const { isAuthenticated } = useAppSelector((s) => s.auth);
 
     const items = [
-        { href: '/',          icon: LuHouse,         label: 'Home' },
-        { href: '/products',  icon: LuLayoutGrid,          label: 'Shop' },
-        { href: '/cart',      icon: LuShoppingCart,  label: 'Cart',    badge: cartItems.length },
-        { href: '/wishlist',  icon: LuHeart,         label: 'Wishlist' },
+        { href: '/',          icon: FaHouse, label: 'Home' },
+        { href: '/products',  icon: FaBagShopping, label: 'Shop' },
+        { href: '/wishlist',  icon: FaHeart, label: 'Wishlist' },
+        { href: '/cart',      icon: FaBasketShopping, label: 'Cart',    badge: cartItems.length },
         {
             href: isAuthenticated ? '/dashboard/user' : '/login',
-            icon: LuUser,
+            icon: FaUser,
             label: isAuthenticated ? 'Account' : 'Sign In',
         },
     ];
@@ -39,22 +39,18 @@ export default function MobileBottomNav() {
                             <div className="relative">
                                 <item.icon
                                     size={21}
-                                    strokeWidth={active ? 2.3 : 1.7}
-                                    style={{ color: active ? 'var(--color-primary)' : '#9ca3af' }}
+                                    style={{ color: active ? '#3D3C3A' : '#C2BFBC' }}
                                 />
                                 {item.badge && item.badge > 0 ? (
                                     <span
                                         className="absolute -top-1.5 -right-2 min-w-[15px] h-[15px] px-0.5 rounded-full flex items-center justify-center text-white text-[8px] font-bold ring-2 ring-white"
-                                        style={{ background: 'var(--color-primary)' }}
+                                        style={{ background: '#FF5226' }}
                                     >
                                         {item.badge > 9 ? '9+' : item.badge}
                                     </span>
                                 ) : null}
                             </div>
-                            <span
-                                className="text-[10px] font-medium leading-none"
-                                style={{ color: active ? 'var(--color-primary)' : '#9ca3af' }}
-                            >
+                            <span className="sr-only">
                                 {item.label}
                             </span>
                         </Link>

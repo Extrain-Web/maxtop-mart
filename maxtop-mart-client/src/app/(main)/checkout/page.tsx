@@ -482,7 +482,7 @@ const CheckoutPage = () => {
     if (items.length === 0) return null;
 
     return (
-        <div className="bg-[#F8FAFC] min-h-screen pb-24">
+        <div className="bg-white min-h-screen pb-24">
             <div className="container mx-auto px-4 sm:px-6 lg:px-8 pt-6 max-w-6xl">
 
                 {/* Back */}
@@ -918,7 +918,7 @@ const CheckoutPage = () => {
                         </div>
 
                         {/* ══ RIGHT COLUMN: Sticky Order Summary ══ */}
-                        <div className="lg:col-span-5 lg:sticky lg:top-24 h-fit">
+                        <div className="lg:col-span-5 lg:sticky lg:top-44 h-fit">
                             <div className="bg-white rounded-lg border border-gray-200">
                                 <div className="px-5 py-3.5 border-b border-gray-100">
                                     <h2 className="text-sm font-semibold text-gray-900">Order Summary</h2>

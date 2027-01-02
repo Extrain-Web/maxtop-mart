@@ -429,7 +429,7 @@ const CartPage = () => {
     /* ═══ EMPTY CART STATE ═══ */
     if (items.length === 0) {
         return (
-            <div className="bg-[#F8FAFC] min-h-screen pb-20">
+            <div className="bg-white min-h-screen pb-20">
                 {savedItems.length === 0 ? (
                     <div className="py-20">
                         <EmptyState
@@ -457,7 +457,7 @@ const CartPage = () => {
     }
 
     return (
-        <div className="bg-[#F8FAFC] min-h-screen pb-24 lg:pb-20">
+        <div className="bg-white min-h-screen pb-24 lg:pb-20">
             <div className="container mx-auto px-4 sm:px-8 md:px-12 lg:px-16 pt-6 max-w-6xl">
 
                 {/* ═══ HEADER ═══ */}
@@ -621,7 +621,7 @@ const CartPage = () => {
                     </div>
 
                     {/* ═══ RIGHT: ORDER SUMMARY ═══ */}
-                    <div className="lg:col-span-4 lg:sticky lg:top-24 h-fit">
+                    <div className="lg:col-span-4 lg:sticky lg:top-44 h-fit">
                         <div className="bg-white rounded-lg shadow-sm">
 
                             <div className="px-5 py-3.5 border-b border-gray-100">

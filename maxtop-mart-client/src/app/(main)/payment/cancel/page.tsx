@@ -35,7 +35,7 @@ const PaymentCancelInner = () => {
     const busy = isLoading || redirecting;
 
     return (
-        <div className="bg-gray-50/50 min-h-screen flex items-center justify-center py-16 px-4">
+        <div className="bg-white min-h-screen flex items-center justify-center py-16 px-4">
             <div className="max-w-md w-full bg-white rounded-2xl border border-gray-100 shadow-xl shadow-gray-200/50 p-8 sm:p-10 text-center">
                 <div className="w-20 h-20 rounded-2xl bg-amber-50 text-amber-500 flex items-center justify-center mx-auto mb-6">
                     <LuSlash size={40} />

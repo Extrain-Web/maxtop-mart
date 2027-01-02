@@ -36,7 +36,7 @@ const PaymentSuccessInner = () => {
     const amount = transaction?.amount;
 
     return (
-        <div className="bg-gray-50/50 min-h-screen flex items-center justify-center py-16 px-4">
+        <div className="bg-white min-h-screen flex items-center justify-center py-16 px-4">
             <div className="max-w-md w-full bg-white rounded-2xl border border-gray-100 shadow-xl shadow-gray-200/50 p-8 sm:p-10 text-center">
 
                 {isLoading ? (

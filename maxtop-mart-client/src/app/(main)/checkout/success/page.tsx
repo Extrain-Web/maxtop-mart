@@ -6,7 +6,7 @@ import { LuCircleCheck, LuPackage, LuArrowRight, LuShoppingBag } from 'react-ico
 
 const SuccessPage = () => {
     return (
-        <div className="bg-gray-50/50 min-h-screen flex items-center justify-center py-20 px-4">
+        <div className="bg-white min-h-screen flex items-center justify-center py-20 px-4">
             <div className="max-w-md w-full bg-white rounded-md border border-gray-100 shadow-2xl shadow-gray-200/50 p-10 text-center animate-fadeIn">
                 <div className="w-24 h-24 bg-emerald-50 text-emerald-500 rounded-md flex items-center justify-center mx-auto mb-8 animate-bounce-slow">
                     <LuCircleCheck size={48} />
